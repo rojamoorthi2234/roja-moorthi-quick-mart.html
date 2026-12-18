@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMB - Rojamoorthi Quick Mart</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f8f5;
+}
+
+header {
+    background: #087f5b;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    background: white;
+    color: #087f5b;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.search {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    width: 280px;
+}
+
+header button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+nav {
+    background: white;
+    padding: 17px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: #087f5b;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    margin: 20px;
+    padding: 55px 35px;
+    color: white;
+    border-radius: 18px;
+    background: linear-gradient(120deg,#064e3b,#16a36d);
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background: white;
+    color: #087f5b;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.offer {
+    margin: 20px;
+    padding: 20px;
+    background: #fff0d5;
+    border-radius: 15px;
+    color: #9b4d00;
+}
+
+h2 {
+    color: #087f5b;
+    margin: 25px 20px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px;
+}
+
+.categories button {
+    background: #dff3e7;
+    color: #087f5b;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 12px;
+}
+
+.price {
+    color: #087f5b;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.card button {
+    padding: 10px;
+    margin: 4px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add {
+    background: #087f5b;
+    color: white;
+}
+
+.wish {
+    background: #ffe0e0;
+    color: red;
+}
+
+.panel {
+    background: white;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.panel button {
+    background: #087f5b;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.panel input {
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+footer {
+    background: #064e3b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+    .search {
+        width: 100%;
+    }
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <span>RMB</span>
+        Rojamoorthi Quick Mart
+    </div>
+
+    <input class="search" id="search"
+    placeholder="Search your products..."
+    oninput="displayProducts()">
+
+    <button onclick="showCart()">🛒 Cart <span id="count">0</span></button>
+
+    <button onclick="showWishlist()">❤️ Wishlist</button>
+
+    <button onclick="showProfile()">👤 Profile</button>
+
+</header>
+
+<nav>
+    <a onclick="filter('All')">Home</a>
+    <a onclick="filter('Groceries')">Groceries</a>
+    <a onclick="filter('Fruits')">Fruits</a>
+    <a onclick="filter('Vegetables')">Vegetables</a>
+    <a onclick="filter('Electronics')">Electronics</a>
+    <a onclick="filter('Women Wear')">Women Wear</a>
+    <a onclick="filter('Men Wear')">Men Wear</a>
+    <a onclick="filter('Shoes')">Shoes</a>
+    <a onclick="showOrders()">Orders</a>
+    <a onclick="showLocation()">Location</a>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to RMB Quick Mart!</h1>
+    <p>Everything You Need, Just One Click Away!</p>
+    <p>Fresh Products | Best Prices | Amazing Offers</p>
+    <button onclick="document.getElementById('productSection').scrollIntoView()">
+        Shop Now
+    </button>
+</section>
+
+<section class="offer">
+    <h2>🎉 Special Offers</h2>
+    <p>🔥 Get up to 30% OFF on selected products!</p>
+    <p>🥬 Fresh Fruits and Vegetables Every Day!</p>
+    <p>🛍️ Shop More and Save More!</p>
+</section>
+
+<h2>Shop By Category</h2>
+
+<div class="categories">
+    <button onclick="filter('Groceries')">🛒 Groceries</button>
+    <button onclick="filter('Fruits')">🍎 Fruits</button>
+    <button onclick="filter('Vegetables')">🥦 Vegetables</button>
+    <button onclick="filter('Electronics')">📱 Electronics</button>
+    <button onclick="filter('Women Wear')">👗 Women Wear</button>
+    <button onclick="filter('Men Wear')">👔 Men Wear</button>
+    <button onclick="filter('Shoes')">👟 Shoes</button>
+</div>
+
+<h2 id="productSection">Our Products</h2>
+
+<div class="products" id="products"></div>
+
+<div class="panel" id="output">
+    <h2>Welcome to RMB Quick Mart</h2>
+    <p>Your shopping journey starts here!</p>
+</div>
+
+<footer>
+    <h2 style="color:white">RMB - Rojamoorthi Quick Mart</h2>
+    <p>Everything You Need, Just One Click Away!</p>
+    <p>© 2026 RMB Quick Mart. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const products = [
+
+{name:"Rice 5kg",category:"Groceries",price:399,
+image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"},
+
+{name:"Cooking Oil",category:"Groceries",price:145,
+image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"},
+
+{name:"Milk",category:"Groceries",price:32,
+image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500"},
+
+{name:"Apple",category:"Fruits",price:159,
+image:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500"},
+
+{name:"Banana",category:"Fruits",price:55,
+image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500"},
+
+{name:"Orange",category:"Fruits",price:89,
+image:"https://images.unsplash.com/photo-1547514701-42782101795e?w=500"},
+
+{name:"Tomato",category:"Vegetables",price:35,
+image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500"},
+
+{name:"Carrot",category:"Vegetables",price:28,
+image:"https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500"},
+
+{name:"Potato",category:"Vegetables",price:32,
+image:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500"},
+
+{name:"Mixer Grinder",category:"Electronics",price:1899,
+image:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500"},
+
+{name:"Headphones",category:"Electronics",price:999,
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+
+{name:"Table Lamp",category:"Electronics",price:499,
+image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+
+{name:"Women Kurti",category:"Women Wear",price:699,
+image:"https://images.unsplash.com/photo-1585487000160-6ebcfcej?w=500"},
+
+{name:"Saree",category:"Women Wear",price:1299,
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"},
+
+{name:"Handbag",category:"Women Wear",price:899,
+image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"},
+
+{name:"Men T-Shirt",category:"Men Wear",price:499,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+
+{name:"Men Shirt",category:"Men Wear",price:899,
+image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"},
+
+{name:"Men Jeans",category:"Men Wear",price:1199,
+image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"},
+
+{name:"Running Shoes",category:"Shoes",price:1499,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+
+{name:"Sneakers",category:"Shoes",price:1299,
+image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500"}
+
+];
+
+let cart = [];
+let wishlist = [];
+let orders = [];
+let category = "All";
+
+function displayProducts() {
+
+let search = document.getElementById("search").value.toLowerCase();
+
+let result = products.filter(p =>
+(category === "All" || p.category === category) &&
+p.name.toLowerCase().includes(search)
+);
+
+document.getElementById("products").innerHTML =
+result.map(p => {
+
+let i = products.indexOf(p);
+
+return `
+<div class="card">
+
+<img src="${p.image}" alt="${p.name}">
+
+<h3>${p.name}</h3>
+
+<p>${p.category}</p>
+
+<div class="price">₹${p.price}</div>
+
+<button class="add" onclick="addCart(${i})">
+Add to Cart
+</button>
+
+<button class="wish" onclick="addWish(${i})">
+❤️ Wishlist
+</button>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+function filter(c) {
+category = c;
+displayProducts();
+document.getElementById("productSection").scrollIntoView();
+}
+
+function addCart(i) {
+cart.push(products[i]);
+document.getElementById("count").innerText = cart.length;
+alert("Product Added to Cart!");
+}
+
+function addWish(i) {
+if (!wishlist.includes(i)) {
+wishlist.push(i);
+alert("Added to Wishlist!");
+} else {
+alert("Already in Wishlist!");
+}
+}
+
+function showCart() {
+
+let total = cart.reduce((sum,p) => sum+p.price,0);
+
+document.getElementById("output").innerHTML = `
+<h2>🛒 My Shopping Cart</h2>
+
+${cart.map(p => `<p>${p.name} - ₹${p.price}</p>`).join("")}
+
+<h3>Total Amount: ₹${total}</h3>
+
+<button onclick="checkout()">Place Order</button>
+`;
+
+}
+
+function checkout() {
+
+if(cart.length === 0) {
+alert("Your cart is empty!");
+return;
+}
+
+let total = cart.reduce((sum,p) => sum+p.price,0);
+
+orders.push({
+items:cart.map(p=>p.name),
+total:total,
+date:new Date().toLocaleString()
+});
+
+cart = [];
+document.getElementById("count").innerText = 0;
+
+alert("Order placed successfully!");
+showOrders();
+
+}
+
+function showWishlist() {
+
+document.getElementById("output").innerHTML = `
+<h2>❤️ My Wishlist</h2>
+
+${wishlist.map(i =>
+`<p>${products[i].name} - ₹${products[i].price}</p>`
+).join("") || "Wishlist is empty!"}
+`;
+
+}
+
+function showOrders() {
+
+document.getElementById("output").innerHTML = `
+<h2>📦 My Orders</h2>
+
+${orders.map(o =>
+`<p>${o.date}<br>
+${o.items.join(", ")}<br>
+Total: ₹${o.total}</p>`
+).join("<hr>") || "No orders yet!"}
+`;
+
+}
+
+function showProfile() {
+
+document.getElementById("output").innerHTML = `
+<h2>👤 My Profile</h2>
+
+<input id="username" placeholder="Enter your name">
+
+<br>
+
+<input id="email" placeholder="Enter your email">
+
+<br>
+
+<button onclick="login()">Login</button>
+
+<p id="welcome"></p>
+`;
+
+}
+
+function login() {
+
+let name = document.getElementById("username").value;
+
+if(!name) {
+alert("Enter your name!");
+return;
+}
+
+document.getElementById("welcome").innerText =
+"Welcome to RMB, " + name + "!";
+
+}
+
+function showLocation() {
+
+document.getElementById("output").innerHTML = `
+<h2>📍 Delivery Location</h2>
+
+<input id="address" placeholder="Enter your address">
+
+<button onclick="saveLocation()">Save Location</button>
+
+<p id="locationResult"></p>
+`;
+
+}
+
+function saveLocation() {
+
+let address = document.getElementById("address").value;
+
+document.getElementById("locationResult").innerText =
+address ? "Delivery Location: " + address : "Please enter address!";
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
